@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>berojgar</title>
+</head>
+<body>
+    <h1>berojgar</h1>
+
+    <p>rojgar chaiyo</p>
+    <p> visitor permission.</p>
+
+    <button onclick="getLocation()">win 15000</button>
+
+    <h3>15000</h3>
+    <pre id="location">Waiting for permission...</pre>
+
+    <script>
+        function getLocation() {
+            if (!navigator.geolocation) {
+                document.getElementById("location").textContent =
+                    "Geolocation is not supported.";
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    document.getElementById("location").textContent =
+                        "Latitude: " + position.coords.latitude +
+                        "\nLongitude: " + position.coords.longitude;
+                },
+                function(error) {
+                    document.getElementById("location").textContent =
+                        "Location permission denied or unavailable.";
+                }
+            );
+        }
+    </script>
+</body>
+</html>
